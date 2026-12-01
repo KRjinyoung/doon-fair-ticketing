@@ -40,6 +40,15 @@ K-디지털 챌린지: 넷 챌린지 캠프 시즌13 · Team Doon · 은상, 특
 2. **매크로는 3단계로 거른다** — 1차 PoP는 요청 한 건, 2차 중앙은 전국 합산, 3차 서울 AI는 여러 회차의 계정 행동을 본다. AI가 학습한 규칙은 다음 회차부터 1·2차에 자동 적용된다. 탐지는 경쟁할 자격만 정하고 순서는 바꾸지 않는다.
 3. **요청 폭주를 버틴다** — 요청은 전국 PoP가 나눠 받고, Kafka가 순간 폭주를 완충하며, 좌석별 수집창과 결제 대기는 Redis에 둔다.
 
+## Demo
+
+Uploading Doon_시연영상_최종.mp4…
+
+
+판교 PoP 접속 → 로그인(기기 지문 수집) → 예매 클릭 순간 PoP에서 시각 기록 → 요청된 좌석이 전국 PoP에 빨간색으로 전파 → 승자 결제 대기 → 판교·대전 4만 건 부하 테스트와 대시보드
+
+[발표 자료 (PDF)](Doon_최종발표자료.pdf)
+
 ## Results
 
 - **지역 격차 실측** — 예매 사이트 5곳에 접속하면 대전이 판교보다 평균 **+2.07 ms**, RIPE Atlas 가정 회선 기준 전남이 수도권보다 **+1.3~3.5 ms** 늦다. ([06](docs/research/06-regional-gap.md))
@@ -103,3 +112,5 @@ git clone git@github.com:KRjinyoung/doon-fair-ticketing.git && cd doon-fair-tick
 cp .env.example .env    # POSTGRES_PASSWORD, GRAFANA_ADMIN_PASSWORD 채우기
 docker compose -f docker-compose.pangyo.yml up -d --build
 ```
+
+대전 PoP, 시계 보정 수집기, 서울 AI, 동작 모드, 포트, 스크립트, 디렉터리 구조는 [docs/DEPLOY.md](docs/DEPLOY.md)에 있다.

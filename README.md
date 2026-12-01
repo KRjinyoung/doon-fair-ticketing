@@ -103,5 +103,3 @@ git clone git@github.com:KRjinyoung/doon-fair-ticketing.git && cd doon-fair-tick
 cp .env.example .env    # POSTGRES_PASSWORD, GRAFANA_ADMIN_PASSWORD 채우기
 docker compose -f docker-compose.pangyo.yml up -d --build
 ```
-
-대전 PoP, 시계 보정 수집기, 서울 AI, 동작 모드, 포트, 스크립트, 디렉터리 구조는 [docs/DEPLOY.md](docs/DEPLOY.md)에 있다.
